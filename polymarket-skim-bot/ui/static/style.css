@@ -1,0 +1,242 @@
+/* Polymarket Skim Bot — Dark Theme */
+:root {
+    --bg: #0d1117;
+    --bg-card: #161b22;
+    --bg-input: #21262d;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-dim: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --green-bright: #56d364;
+    --yellow: #d29922;
+    --red: #f85149;
+    --font: 'Courier New', Consolas, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-card);
+}
+
+header h1 { font-size: 18px; font-weight: 600; }
+
+#status-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-green { background: #1a3a2a; color: var(--green); }
+.badge-yellow { background: #3a2e1a; color: var(--yellow); }
+.badge-red { background: #3a1a1a; color: var(--red); }
+
+nav {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-card);
+    padding: 0 24px;
+}
+
+.tab {
+    padding: 10px 20px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    font-family: var(--font);
+    font-size: 13px;
+    transition: all 0.15s;
+}
+
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+main { padding: 24px; max-width: 1400px; margin: 0 auto; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+h2 { font-size: 16px; margin-bottom: 12px; font-weight: 600; }
+
+/* Buttons */
+.btn {
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg-input);
+    color: var(--text);
+    cursor: pointer;
+    font-family: var(--font);
+    font-size: 12px;
+    transition: all 0.15s;
+}
+
+.btn:hover { border-color: var(--text-dim); }
+.btn-primary { background: #1f6feb; border-color: #1f6feb; }
+.btn-primary:hover { background: #388bfd; }
+.btn-approve { background: #238636; border-color: #238636; }
+.btn-approve:hover { background: #2ea043; }
+.btn-reject { background: #da3633; border-color: #da3633; }
+.btn-reject:hover { background: #f85149; }
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+th {
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:hover td { background: rgba(88, 166, 255, 0.04); }
+
+.empty {
+    text-align: center;
+    color: var(--text-dim);
+    padding: 24px;
+    font-style: italic;
+}
+
+/* Confidence colors */
+.conf-high { color: var(--green-bright); font-weight: 600; }
+.conf-mid { color: var(--green); }
+.conf-low { color: var(--yellow); }
+
+.pnl-pos { color: var(--green); }
+.pnl-neg { color: var(--red); }
+
+/* Cards */
+.summary-cards {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    flex: 1;
+    min-width: 140px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; }
+.card-value { font-size: 20px; font-weight: 600; }
+
+/* Trade cards */
+.trade-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.trade-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.trade-card-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+
+.trade-card-detail label { color: var(--text-dim); font-size: 10px; display: block; }
+
+.trade-card-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.trade-card-actions input[type="range"] {
+    flex: 1;
+    max-width: 200px;
+}
+
+.size-display { font-size: 12px; color: var(--text-dim); min-width: 50px; }
+
+/* Forms */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+    color: var(--text);
+}
+
+.form-group input {
+    padding: 8px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13px;
+    width: 200px;
+}
+
+.hint { display: block; font-size: 11px; color: var(--text-dim); margin-top: 4px; }
+.msg { font-size: 12px; margin-left: 12px; }
+.msg-ok { color: var(--green); }
+.msg-err { color: var(--red); }

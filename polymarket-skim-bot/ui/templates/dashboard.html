@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polymarket Skim Bot</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Polymarket Skim Bot</h1>
+        <div id="status-bar">
+            <span id="mode-badge" class="badge">--</span>
+            <span id="api-status" class="badge badge-red">Disconnected</span>
+            <span id="daily-loss">Daily Loss: $0.00 / $50.00</span>
+        </div>
+    </header>
+
+    <nav>
+        <button class="tab active" data-tab="markets">Markets</button>
+        <button class="tab" data-tab="trades">Trade Approval</button>
+        <button class="tab" data-tab="positions">Positions</button>
+        <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+
+    <main>
+        <!-- Markets Tab -->
+        <section id="tab-markets" class="tab-content active">
+            <div class="section-header">
+                <h2>Qualifying Markets (Today)</h2>
+                <button id="btn-scan" class="btn btn-primary">Scan Now</button>
+            </div>
+            <table id="markets-table">
+                <thead>
+                    <tr>
+                        <th>Market</th>
+                        <th>Resolution</th>
+                        <th>YES</th>
+                        <th>NO</th>
+                        <th>Probability</th>
+                        <th>Side</th>
+                        <th>Est. Profit</th>
+                        <th>Spread</th>
+                    </tr>
+                </thead>
+                <tbody id="markets-body">
+                    <tr><td colspan="8" class="empty">No markets scanned yet. Click "Scan Now" to start.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Trade Approval Tab -->
+        <section id="tab-trades" class="tab-content">
+            <h2>Pending Trades</h2>
+            <div id="pending-trades">
+                <p class="empty">No pending trades.</p>
+            </div>
+            <h2>Trade History</h2>
+            <table id="history-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Time</th>
+                        <th>Market</th>
+                        <th>Side</th>
+                        <th>Price</th>
+                        <th>Size</th>
+                        <th>Cost</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="history-body">
+                    <tr><td colspan="8" class="empty">No trade history.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Positions Tab -->
+        <section id="tab-positions" class="tab-content">
+            <div class="summary-cards" id="portfolio-summary">
+                <div class="card">
+                    <span class="card-label">Open Positions</span>
+                    <span class="card-value" id="open-count">0</span>
+                </div>
+                <div class="card">
+                    <span class="card-label">Total Invested</span>
+                    <span class="card-value" id="total-invested">$0.00</span>
+                </div>
+                <div class="card">
+                    <span class="card-label">Unrealized P&L</span>
+                    <span class="card-value" id="unrealized-pnl">$0.00</span>
+                </div>
+                <div class="card">
+                    <span class="card-label">Realized P&L</span>
+                    <span class="card-value" id="realized-pnl">$0.00</span>
+                </div>
+                <div class="card">
+                    <span class="card-label">Win Rate</span>
+                    <span class="card-value" id="win-rate">0%</span>
+                </div>
+            </div>
+            <h2>Open Positions</h2>
+            <table id="positions-table">
+                <thead>
+                    <tr>
+                        <th>Market</th>
+                        <th>Side</th>
+                        <th>Size</th>
+                        <th>Avg Price</th>
+                        <th>Current</th>
+                        <th>P&L</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="positions-body">
+                    <tr><td colspan="7" class="empty">No positions.</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Settings Tab -->
+        <section id="tab-settings" class="tab-content">
+            <h2>Bot Settings</h2>
+            <form id="settings-form">
+                <div class="form-group">
+                    <label for="s-threshold">Probability Threshold</label>
+                    <input type="number" id="s-threshold" min="50" max="99" step="1" value="85">
+                    <span class="hint">Minimum implied probability to flag a market (50-99%)</span>
+                </div>
+                <div class="form-group">
+                    <label for="s-bet-size">Max Bet Size (USDC)</label>
+                    <input type="number" id="s-bet-size" min="1" max="20" step="1" value="10">
+                    <span class="hint">Hard cap: $20. Cannot exceed this value.</span>
+                </div>
+                <div class="form-group">
+                    <label for="s-daily-limit">Daily Loss Limit (USDC)</label>
+                    <input type="number" id="s-daily-limit" min="1" max="500" step="1" value="50">
+                    <span class="hint">Trading halts when daily losses reach this amount.</span>
+                </div>
+                <div class="form-group">
+                    <label for="s-interval">Scan Interval (seconds)</label>
+                    <input type="number" id="s-interval" min="10" max="3600" step="10" value="60">
+                    <span class="hint">How often to scan for new markets.</span>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Settings</button>
+                <span id="settings-msg" class="msg"></span>
+            </form>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
